@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: FishFinder
+## Notes: All-in-one fishing companion: catch tracker, lure advisor, fishing spots and a bite-timing HUD.
+## Author: s835773
+## Version: 0.1.0
+## Category: Professions
+## IconTexture: Interface\Icons\Trade_Fishing
+## SavedVariables: FishFinderDB
+## AddonCompartmentFunc: FishFinder_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: FishFinder_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: FishFinder_OnAddonCompartmentLeave
+## X-Website: https://github.com/s835773/fishfinder
+
+Core\Init.lua
+Core\Util.lua
+Data\Lures.lua
+Data\Zones.lua
+Data\Fish.lua
+Core\Advisor.lua
+Core\DB.lua
+Core\Player.lua
+Core\Tracker.lua
+Core\FishingMode.lua
+UI\Widgets.lua
+UI\HUD.lua
+UI\MainFrame.lua
+UI\Pages.lua
+Core\Slash.lua

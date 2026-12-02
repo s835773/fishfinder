@@ -1,0 +1,7 @@
+<Bindings>
+	<Binding name="CLICK FishFinderCastButton:LeftButton" header="FISHFINDER" category="ADDONS">
+	</Binding>
+	<Binding name="FISHFINDER_TOGGLE" category="ADDONS">
+		FishFinder_Toggle()
+	</Binding>
+</Bindings>

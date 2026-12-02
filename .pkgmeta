@@ -1,0 +1,6 @@
+package-as: FishFinder
+
+ignore:
+  - tests
+  - .github
+  - .luacheckrc
