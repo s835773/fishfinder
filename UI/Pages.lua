@@ -693,7 +693,7 @@ function Options:Build(frame)
 	local about = UI.Font(frame, "GameFontDisableSmall", "LEFT")
 	about:SetPoint("BOTTOMLEFT", 8, 6)
 	about:SetPoint("BOTTOMRIGHT", -8, 6)
-	about:SetText("About bites: WoW doesn't let addons see when a fish bites (it stops fishing bots). FishFinder learns your usual bite time, makes the splash loud, marks the bobber and gives you one key to reel in. Guide data comes from early Forever guides and Classic; your own catch log is the final word.")
+	about:SetText("About bites: WoW doesn't let addons see when a fish bites (most likely to stop bots). FishFinder learns your usual bite time, makes the splash loud, marks the bobber and gives you one key to reel in. Guide data comes from early Forever guides and Classic; your own catch log is the final word.")
 	about:SetWordWrap(true)
 end
 

@@ -79,7 +79,7 @@ end
 local function SetTemp(cvar, value)
 	if not CVarExists(cvar) then return end
 	-- Already set (by you, or by Blizzard's gamepad mode, which uses the same
-	-- overlays): leave it alone so we never remove someone else's overlay.
+	-- overlays): leave it alone, so we don't remove an overlay that was there first.
 	if SameValue(C_CVar.GetCVar(cvar), value) then return end
 	if C_CVar.SetTempCVar and pcall(C_CVar.SetTempCVar, cvar, value) then
 		ns.db.tempCVars[cvar] = true

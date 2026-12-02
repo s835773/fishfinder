@@ -2,8 +2,10 @@
 --
 -- Source: early WoW Forever fishing guides (wowhandbook.com, forevermastery.com,
 -- wowforever.be, December 2026). Most of their tables come from Classic-era
--- data and Forever may differ. FishFinder always shows your own catch log next
--- to this table; trust your log when they disagree.
+-- data and Forever may differ. Some entries are inferred rather than taken from a
+-- guide: parts of the Stranglethorn, Feralas and Un'Goro groupings, the fish with
+-- no percentage, and some subzone names. FishFinder always shows your own catch
+-- log next to this table; trust your log when they disagree.
 --
 -- noEscape: fishing skill at which no fish get away. Fish start biting about
 -- 95 points lower (see Advisor.CatchChance).

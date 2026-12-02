@@ -1,6 +1,20 @@
 # Code review: December 2, 2026
 
-Three separate reviews covered FishFinder 0.1.0: bugs, security and usability. Each finding was checked against the code and Blizzard's Forever UI source (build 71139) before it was fixed. Every fix has a test in `tests/run_tests.lua` (40 tests, all passing), and `luacheck` is clean.
+Three separate reviews covered FishFinder 0.1.0: bugs, security and usability. Each finding was checked against the code before it was fixed. Some game-behaviour claims (for example, which Settings calls are blocked in combat) are the reviewers' own reading of Blizzard's Forever UI source (build 71139).
+
+The review added six tests, for 40 in total. All pass and `luacheck` is clean. These fixes have no test of their own:
+
+- dragging the HUD by its bar, and finishing a drag after combat
+- keeping the HUD in place when it's resized
+- the spell-name cache
+- not opening key bindings, or closing the Settings panel, in combat
+- leaving a muted game muted
+- updating the HUD bar text less often
+- most wording and layout changes
+
+Nothing has been run in the real game yet.
+
+**Correction, December 2, 2026:** an earlier version of this page said every fix had a test and every finding was checked against Blizzard's source. Both were wrong. The lure sources and Camper's Lure ID were also corrected.
 
 ## Bugs
 
@@ -10,7 +24,7 @@ Three separate reviews covered FishFinder 0.1.0: bugs, security and usability. E
 | The lure bonus could be counted twice. This happened after a login or `/reload` with a lure on, or after any lure left your bags (sold, banked), which overstated your skill by up to +100. | Medium | Fixed. A lure only counts if it leaves your bags within 10 seconds of a lure starting on the pole. The no-lure bonus is relearned on pole changes. The bonus shows as unknown when it can't be told. |
 | A missed "cast stopped" event (loading screen, death) left your key stuck on Interact and fishing mode on. | Low-medium | Fixed: checks after the cast's end time, on loading screens and on death. A cast still running after `/reload` is picked back up. |
 | The HUD couldn't be dragged by its timer bar, which covers most of it. | Low-medium | Fixed: the bar only takes hover; clicks and drags go to the HUD. |
-| The lure button used the English item name, so it failed on other client languages. | Low | Fixed: it uses `item:<id>`. Guide tables are still English-only (see below). |
+| The lure button used the English item name, so it failed on other client languages. | Low | Fixed: it uses `item:<id>` (IDs checked afterwards). Guide tables are still English-only (see below). |
 | The HUD jumped on screen when you changed its size. | Low | Fixed: its center stays put. |
 | One failing event handler stopped the rest from running. | Low | Fixed: every handler runs through `xpcall` with the game's error handler. |
 | The spell-name cache stored "not Fishing" when the name wasn't loaded yet. | Low | Fixed: a missing name isn't cached. |
@@ -28,8 +42,8 @@ Nothing high-severity was found. FishFinder doesn't automate anything:
 | Opening key bindings or closing the Settings panel in combat would trigger "Interface action failed because of an AddOn". | Low-medium | Fixed: both are guarded; FishFinder prints a message instead. |
 | Your cast key could stay on Interact if the stop event was missed. | Low | Fixed (see Bugs). |
 | Sound kept playing with the game in the background, on by default. | Low | Fixed: now off by default. Fishing mode no longer turns all game sound back on if you'd muted it. |
-| The Interact arc was widened to "anywhere", which could reach a vendor or mailbox beside you. | Low | Fixed: it uses your front arc (`1`), the same value Blizzard's gamepad mode uses. |
-| Ending fishing mode could remove an overlay Blizzard's gamepad mode had set. | Low | Fixed: FishFinder only overlays settings it actually changes. |
+| The Interact arc was widened to "anywhere", which could reach a vendor or mailbox beside you. | Low | Reduced: it uses your front arc (`1`), the same value Blizzard's gamepad mode uses. Something in front of you could still be picked. |
+| Ending fishing mode could remove an overlay Blizzard's gamepad mode had set. | Low | Reduced: FishFinder leaves a setting alone if it already has the value it needs. Switching to a gamepad in the middle of fishing isn't covered. |
 | Dragging the HUD when combat starts mid-drag. | Low | Fixed: the drag finishes after combat. |
 | CI had default permissions, a tag-pinned action and stored credentials. | Low | Fixed: `contents: read`, checkout pinned by commit SHA, `persist-credentials: false`. |
 | The local git identity includes the machine's hostname. | Info | Commits are made with the GitHub no-reply address; nothing personal is in the repo or its history. |

@@ -2,6 +2,8 @@
 
 An all-in-one fishing companion for **World of Warcraft: Forever** (patch 1.60.1, interface `16001`).
 
+> **Status:** version 0.1.0 has only been tested against a simulated game so far. See [what still needs checking in the game](docs/REVIEW.md#needs-checking-in-the-game).
+
 - **Catch tracker**: logs every catch, every fish that got away and every too-early click. Stats are kept per fish, per zone, per spot and per session.
 - **Lure advisor**: shows your skill against the water you're at, how many bites you'll land, and which lure (bait) fixes it. For every fish it shows where you'll land it most often and which lure to use there.
 - **Fish finder**: a guide to where each fish lives (zones, coasts, special waters, schools), plus your own best spots with one-click map pins.
@@ -9,7 +11,7 @@ An all-in-one fishing companion for **World of Warcraft: Forever** (patch 1.60.1
 
 ## About bite alerts
 
-WoW does not tell addons when a fish bites. Blizzard keeps that hidden on purpose so fishing bots can't work, so no addon can flash at the exact moment of the bite. FishFinder gets you as close as the game allows:
+WoW does not tell addons when a fish bites (most likely to stop fishing bots), so no addon can flash at the exact moment of the bite. FishFinder gets you as close as the game allows:
 
 | Aid | What it does |
 | --- | --- |
@@ -106,11 +108,13 @@ The advice reads like "Use Bright Baubles (+75): lands 100% of bites, now 45%". 
 | --- | --- | --- | --- |
 | Shiny Bauble | +25 | 1 | Fishing supply vendors |
 | Nightcrawlers | +50 | 50 | Fishing supply vendors |
-| Aquadynamic Fish Lens | +50 | 50 | Engineering |
-| Camper's Lure (Forever, unconfirmed) | +60 | 50 | New in Forever |
+| Aquadynamic Fish Lens | +50 | 50 | Quest reward: Electropellers (Alliance) |
+| Camper's Lure (new in Forever, bonus unconfirmed) | +60 | 50 | Random lure from a Fishing Rack (camp object) |
 | Bright Baubles | +75 | 100 | Fishing supply vendors |
-| Flesh Eating Worm | +75 | 100 | World drop / vendors |
-| Aquadynamic Fish Attractor | +100 | 100 | Engineering |
+| Flesh Eating Worm | +75 | 100 | Drops from Rotted Ones in Duskwood |
+| Aquadynamic Fish Attractor | +100 | 100 | Engineering, or limited stock at some vendors |
+
+Most of the "where to get it" entries come from Classic data and may differ in Forever.
 
 ## Troubleshooting
 
@@ -125,7 +129,7 @@ The advice reads like "Use Bright Baubles (+75): lands 100% of bites, now 45%". 
 
 ## Data and accuracy
 
-Forever launched in November 2026, so its fishing data is still being mapped. The guide tables come from early Forever guides ([wowhandbook.com](https://wowhandbook.com/professions/fishing/), [forevermastery.com](https://forevermastery.com/en/professions/fishing), [wowforever.be](https://wowforever.be/tradeskills/forever/fishing/)), which mostly use Classic-era numbers. Your own catch log sits beside the guide everywhere and is the better source when the two disagree. New Forever zones (Zephras Isle, Mount Hyjal, The Riverglades, Shen'dralas) have no guide data yet; your catches fill them in.
+Forever launched in November 2026, so its fishing data is still being mapped. The guide tables come from early Forever guides ([wowhandbook.com](https://wowhandbook.com/professions/fishing/), [forevermastery.com](https://forevermastery.com/en/professions/fishing), [wowforever.be](https://wowforever.be/tradeskills/forever/fishing/)), which mostly use Classic-era numbers. Only part of the wowhandbook.com page was read, and some zone groupings and subzone names are inferred rather than taken from a guide. Your own catch log sits beside the guide everywhere and is the better source when the two disagree. New Forever zones (Zephras Isle, Mount Hyjal, The Riverglades, Shen'dralas) have no guide data yet; your catches fill them in.
 
 Zone and fish names are matched in English, so the guide tables only fill in on English clients. Tracking, the HUD, the lure button and one-key fishing work in any language.
 
@@ -133,7 +137,7 @@ Everything is saved per account in `WTF/Account/<account>/SavedVariables/FishFin
 
 ## Development
 
-The code was checked against Blizzard's Forever UI source (build 71139). It runs on the game's modern ("Mainline") addon API with the Midnight-era restrictions. See [docs/NOTES.md](docs/NOTES.md) for the API facts and design decisions, and [docs/REVIEW.md](docs/REVIEW.md) for the code review.
+The global functions, events, settings and UI templates the code uses were checked against Blizzard's Forever UI source (build 71139). It runs on the game's modern ("Mainline") addon API with the Midnight-era restrictions. See [docs/NOTES.md](docs/NOTES.md) for the API facts and design decisions, and [docs/REVIEW.md](docs/REVIEW.md) for the code review.
 
 ```
 FishFinder.toc     load order
